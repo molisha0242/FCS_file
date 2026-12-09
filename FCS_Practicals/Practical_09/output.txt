@@ -1,0 +1,15 @@
+=================== Experiment 9: GitHub repository - create, push, clone, sync ===================
+root@vm:/root/fcs_lab$ mkdir ~/github-sync-demo && cd ~/github-sync-demo && git init
+Initialized empty Git repository in /root/github-sync-demo/.git/
+root@vm:/root/github-sync-demo$ echo "# GitHub Synchronization Lab" > README.md
+root@vm:/root/github-sync-demo$ echo "console.log('Sync complete!');" > index.js
+root@vm:/root/github-sync-demo$ git add .
+root@vm:/root/github-sync-demo$ git commit -m "feat: Initial project setup"
+[main (root-commit) 9d50c22] feat: Initial project setup
+2 files changed, 2 insertions(+)
+create mode 100644 README.md
+create mode 100644 index.js
+root@vm:/root/github-sync-demo$ git branch -M main
+(Set GH_USER=<your github username> and re-run: bash fcs_lab_run.sh 9 to do the push/clone steps)
+root@vm:/root/github-sync-demo$ git log --oneline
+9d50c22 feat: Initial project setup

@@ -1,0 +1,42 @@
+=================== Experiment 4: Basic & user-status commands ===================
+root@vm:/root/fcs_lab$ whoami
+root
+root@vm:/root/fcs_lab$ id
+uid=0(root) gid=0(root) groups=0(root)
+root@vm:/root/fcs_lab$ who
+root@vm:/root/fcs_lab$ tty
+not a tty
+root@vm:/root/fcs_lab$ uname -a
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+root@vm:/root/fcs_lab$ uptime
+06:44:06 up 2 min, 0 user, load average: 0.16, 0.03, 0.01
+root@vm:/root/fcs_lab$ free -h
+total used free shared buff/cache available
+Mem : 3.9Gi 266Mi 3.6Gi 12Mi 277Mi 3.6Gi
+Swap: 0B 0B 0B
+root@vm:/root/fcs_lab$ hostname
+vm
+root@vm:/root/fcs_lab$ date
+Fri Nov 27 06:44:06 UTC 2026
+root@vm:/root/fcs_lab$ cal
+   November 2026
+Su Mo Tu We Th Fr Sa
+ 1  2  3  4  5  6  7
+ 8  9 10 11 12 13 14
+15 16 17 18 19 20 21
+22 23 24 25 26 27 28
+29 30
+root@vm:/root/fcs_lab$ [ -n "" ] && whoami || whoami # sudo: run as superuser
+root
+root@vm:/root/fcs_lab$ man whoami | head -12
+This system has been minimized by removing packages and content that are
+not required on a system that users do not log into.
+To restore this content, including manpages, you can run the 'unminimize'
+command. You will still need to ensure the 'man-db' package is installed.
+root@vm:/root/fcs_lab$ help cd | head -6
+cd: cd [-L|[-P [-e]] [-@]] [dir]
+Change the shell working directory.
+Change the current directory to DIR. The default DIR is the value of the
+HOME shell variable. If DIR is "-", it is converted to $OLDPWD.
+root@vm:/root/fcs_lab$ history | tail -5
+(clear and reboot are in the manual too - run 'clear' yourself; skip 'reboot' unless you want to restart)

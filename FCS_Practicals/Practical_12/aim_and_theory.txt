@@ -1,0 +1,186 @@
+PRACTICAL 12
+============================================================
+Virtualization: creating and using a virtual machine (Ubuntu on Oracle VirtualBox)
+============================================================
+
+Experiment No. 12
+
+Aim
+To understand the concept of virtualization by creating and using a virtual machine in a
+virtualization environment.
+
+Requirements
+   ● Computer/Laptop
+   ● Virtualization software: Oracle VirtualBox
+   ● Ubuntu Linux ISO file
+   ● Minimum 4 GB RAM recommended
+   ● Internet connection
+
+Theory
+Virtualization is a technology that allows a physical computer to create and run multiple
+virtual computers, called Virtual Machines (VMs).
+
+A Virtual Machine behaves like a real computer and can have its own:
+
+   ● Operating System
+   ● CPU allocation
+   ● RAM
+   ● Storage
+   ● Network connection
+
+VirtualBox is an example of virtualization software that allows users to create and run
+virtual machines on a physical computer.
+
+Simple Concept
+
+Physical Computer
+
+      ↓
+
+VirtualBox
+
+     ↓
+
+Virtual Machine
+
+     ↓
+
+Ubuntu Linux
+
+
+
+Procedure
+Step 1: Install VirtualBox
+Download and install Oracle VirtualBox from:
+
+Oracle VirtualBox
+
+Open VirtualBox after installation.
+
+Step 2: Create a Virtual Machine
+    1. Click New.
+    2. Enter the VM name:
+
+Ubuntu-Lab
+
+    3. 
+       Select Linux as the operating system.
+    4. Select Ubuntu (64-bit) as the version.
+    5. Click Next.
+
+Step 3: Allocate Memory
+
+Assign approximately:
+
+2048 MB (2 GB) RAM
+
+Click Next.
+
+Step 4: Create Virtual Hard Disk
+Select:
+
+Create a virtual hard disk now
+
+Click Create.
+
+Select:
+
+VDI (VirtualBox Disk Image)
+
+Click Next.
+
+Select:
+
+Dynamically allocated
+
+Click Next.
+
+Set the disk size to approximately:
+
+20 GB
+
+Click Create.
+
+Step 5: Install Ubuntu
+   1. Select the created VM.
+   2. Click Start.
+   3. When prompted for the Ubuntu ISO file, select the downloaded Ubuntu ISO.
+   4. Follow the Ubuntu installation instructions.
+   5. Create a username and password.
+
+      6. Complete the installation.
+
+The Ubuntu operating system will now run inside the virtual machine.
+
+Part B – Using the Virtual Machine
+Start the Ubuntu-Lab virtual machine.
+
+Open the Terminal in Ubuntu.
+
+1. Check the current directory
+
+pwd
+
+2. Display files
+
+ls
+
+3. Create a directory
+
+mkdir lab
+
+4. Enter the directory
+
+cd lab
+
+5. Create a file
+
+echo "Virtualization Lab" > test.txt
+
+6. Display the file
+
+cat test.txt
+
+Expected Output:
+
+Virtualization Lab
+
+7. Check the operating system
+
+uname -a
+
+8. Check memory
+
+free -h
+
+
+
+Observation
+
+     S.         Activity          Observation
+    No.
+
+1         Virtualization         Oracle
+          software               VirtualBox
+
+2         Virtual        machine Ubuntu-Lab
+          name
+
+3         Guest      operating Ubuntu Linux
+          system
+
+4         RAM allocated          2 GB
+
+5         Virtual disk           20 GB
+
+6       Directory created   lab
+
+7       File created        test.txt
+
+8       File content        Virtualization
+                            Lab
+
+Result
+A virtual machine named Ubuntu-Lab was successfully created using VirtualBox. Ubuntu
+Linux was installed and basic Linux operations were performed inside the virtual
+machine. Thus, the concept of virtualization was successfully demonstrated.

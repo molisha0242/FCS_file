@@ -1,0 +1,38 @@
+=================== Experiment 7: Version control with Git ===================
+root@vm:/root/fcs_lab$ git --version
+git version 2.43.0
+root@vm:/root/fcs_lab$ git config --global user.name "Molisha"
+root@vm:/root/fcs_lab$ git config --global user.email "you@example.com"
+root@vm:/root/fcs_lab$ git config --global init.defaultBranch main
+root@vm:/root/fcs_lab$ git config --list | grep -E "user|defaultbranch"
+user.name=Molisha
+user.email=you@example.com
+init.defaultbranch=main
+root@vm:/root/fcs_lab$ mkdir ~/git_demo && cd ~/git_demo && git init
+Initialized empty Git repository in /root/git_demo/.git/
+root@vm:/root/git_demo$ echo "# Git Fundamentals Demo" > README.md
+root@vm:/root/git_demo$ echo "console.log('Hello Git');" > app.js
+root@vm:/root/git_demo$ git status -s
+?? README.md
+?? app.js
+root@vm:/root/git_demo$ git add .
+root@vm:/root/git_demo$ git commit -m "Initial commit: Add README.md and app.js"
+[main (root-commit) fbb6555] Initial commit: Add README.md and app.js
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 app.js
+root@vm:/root/git_demo$ echo "This lab covers basic Git operations." >> README.md
+root@vm:/root/git_demo$ git diff
+diff --git a/README.md b/README.md
+index 919f176..8940b5c 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ # Git Fundamentals Demo
++This lab covers basic Git operations.
+root@vm:/root/git_demo$ git commit -am "docs: Update README with lab summary"
+[main 51ccf85] docs: Update README with lab summary
+ 1 file changed, 1 insertion(+)
+root@vm:/root/git_demo$ git log --oneline
+51ccf85 docs: Update README with lab summary
+fbb6555 Initial commit: Add README.md and app.js

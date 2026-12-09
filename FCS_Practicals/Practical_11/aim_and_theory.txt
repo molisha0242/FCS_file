@@ -1,0 +1,154 @@
+PRACTICAL 11
+============================================================
+Cloud-based virtual machine: creating an Ubuntu VM on Google Cloud Compute Engine and performing basic Linux operations
+============================================================
+
+Experiment No. 11
+
+Aim
+To create and configure a cloud-based virtual machine and perform basic Linux
+operations on the virtual machine.
+
+A Virtual Machine (VM) is a software-based computer that runs on a physical computer
+or cloud infrastructure.
+
+A cloud-based virtual machine is a VM hosted on a cloud platform. Users can access and
+manage it through the Internet.
+
+In this experiment, an Ubuntu Linux VM is created using Google Cloud Compute Engine.
+
+Procedure
+Step 1: Open Google Cloud
+
+Open:
+
+Google Cloud Console
+
+Sign in using the authorized cloud account.
+
+Step 2: Open Compute Engine
+
+Go to:
+
+Navigation Menu → Compute Engine → VM Instances
+
+Click Create Instance.
+
+Step 3: Configure the VM
+
+Use the following settings:
+
+   Parameter                   Value
+
+VM Name            cloud-lab-vm
+
+Operating          Ubuntu Linux
+System
+
+Machine Type       Small/basic
+                   configuration
+
+Boot Disk          Ubuntu
+
+Network            Default
+
+Click Create.
+
+Step 4: Access the VM
+
+After the VM is created:
+
+   1. Find cloud-lab-vm.
+   2. Click SSH.
+   3. A Linux terminal will open in the browser.
+
+The cloud-based Ubuntu VM is now ready to use.
+
+Basic Linux Operations
+1. Display Current Directory
+pwd
+
+Purpose: Displays the current working directory.
+
+2. List Files
+ls
+
+Purpose: Displays files and folders in the current directory.
+
+3. Create a Directory
+mkdir cloudlab
+
+Purpose: Creates a directory named cloudlab.
+
+4. Enter the Directory
+cd cloudlab
+
+Purpose: Moves into the cloudlab directory.
+
+5. Create a File
+echo "Cloud Computing Lab" > test.txt
+
+Purpose: Creates a file named test.txt and writes text into it.
+
+6. Display File Contents
+cat test.txt
+
+Expected Output:
+
+Cloud Computing Lab
+
+
+
+7. Display Current User
+whoami
+
+Purpose: Displays the username of the currently logged-in user.
+
+8. Check Memory
+free -h
+
+Purpose: Displays the memory/RAM usage of the VM.
+
+9. Check Disk Space
+df -h
+
+Purpose: Displays the available and used disk space.
+
+10. Check Linux Version
+uname -a
+
+Purpose: Displays information about the Linux operating system and kernel.
+
+Observation Table
+   S.       Operation      Command         Result
+  No.
+
+1        Current          pwd           ________
+         directory                      __
+
+2        List files       ls            ________
+
+3       Create             mkdir           ________
+        directory          cloudlab        __
+
+4       Change             cd cloudlab ________
+        directory                      __
+
+5       Create file        echo            ________
+
+6       Display file       cat test.txt    ________
+
+7       Current user       whoami          ________
+
+8       Memory             free -h         ________
+
+9       Disk space         df -h           ________
+
+10      Linux              uname -a        ________
+        information                        __
+
+Result
+A cloud-based Ubuntu Linux virtual machine was successfully created and configured.
+Basic Linux operations such as creating directories, creating and displaying files, checking
+memory, checking disk space, and viewing system information were successfully
+performed.

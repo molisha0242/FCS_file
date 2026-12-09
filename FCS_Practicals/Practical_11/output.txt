@@ -1,0 +1,6 @@
+(No output screenshot is included for this practical in the original practical file.)
+
+Expected output of the commands, as given in the file:
+
+$ cat test.txt
+Cloud Computing Lab

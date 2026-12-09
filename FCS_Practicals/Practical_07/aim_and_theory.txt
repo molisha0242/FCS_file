@@ -1,0 +1,120 @@
+PRACTICAL 7
+============================================================
+Version control with Git: repository creation, staging, committing and viewing commit history
+============================================================
+
+   7. To understand the basic concepts of version control and perform fundamental Git
+      operations such as repository creation, staging, committing, and viewing commit
+      history.
+
+Objective:
+
+To introduce students to the principles of Distributed Version Control Systems (DVCS)
+using Git. This module provides hands-on experience in initializing repositories,
+managing file lifecycles across the working directory, staging area, and local repository,
+and inspecting historical project snapshots.
+
+Learning Outcomes
+
+By the end of this lab, students will be able to:
+
+   ●   Distinguish between local, staged, and committed file states within the Git
+       workflow.
+
+   ●   Install and configure Git on Linux, macOS, or Windows environments.
+
+   ●   Initialize a new Git repository (git init) and verify repository tracking status (git
+       status).
+
+   ●   Stage and commit project changes using git add and git commit with meaningful
+       commit messages.
+
+   ●   Inspect repository history using git log with various formatting flags (--oneline, --
+       stat, --graph).
+
+Procedure:
+
+Installing Git
+
+Linux (Ubuntu / Debian)
+
+Linux (Fedora / RHEL)
+
+sudo dnf install git -y
+
+macOS
+
+Install via Homebrew or using macOS developer tools:
+
+brew install git
+
+Windows
+
+   1. Download the official installer from git-scm.com.
+
+   2. Run the executable and follow the setup wizard.
+
+   3. Keep default options selected (ensuring Git Bash and system PATH integration are
+      checked).
+
+2. Initial One-Time Configuration
+
+Before creating commits, configure your user identity and default branch name globally
+across your system:
+
+Hands-On Lab Procedure
+
+1.1. Repository Initialization:Workspace Setup.
+
+Create a project folder and transform it into a tracked Git repository.
+
+2.2. Creating and Inspecting Untracked Files:File State Tracking.
+
+Create sample project files and inspect how Git detects untracked changes.
+
+3.3. Staging Changes for Commit:Staging Area.
+
+Move files from the working directory into the Git Staging Area (Index).
+
+4.4. Committing Staged Changes:Creating Snapshots.
+
+Record a permanent snapshot of the staged files into the local repository history.
+
+5.5. Modifying Files and Reviewing Differences:Iterative Workflow.
+
+Update existing files, inspect exact modifications before staging, and create a second
+commit.
+
+6.6. Viewing Commit History:History Inspection.
+
+Inspect the linear chain of snapshots recorded in the repository.
+
+complete guide for:
+
+ Command                 Description
+
+                         Initializes a new empty Git repository in the current
+                         directory
+
+                         Displays the status of working directory and staging
+                         area files
+
+ git add <file>          Stages specified file changes for the next commit
+
+ Command                 Description
+
+                         snapshot
+
+                         Stages all modified and untracked files in the current
+                         working directory
+
+ git commit -m           Permanently saves staged changes into repository
+ "msg"                   history
+
+                         Shows exact line-by-line differences between working
+                         copy and staging area
+
+ git log                 Displays chronological commit history log
+
+                         Displays commit history in a simplified single-line
+                         format

@@ -1,0 +1,19 @@
+=================== Experiment 5: Process creation & management - fork(), exec(), wait() ===================
+root@vm:/root/fcs_lab$ gcc -Wall fork_demo.c -o fork_demo && ./fork_demo
+Child : PID = 802, Parent PID = 801
+Parent: PID = 801, Child PID = 802
+root@vm:/root/fcs_lab$ gcc -Wall exec_demo.c -o exec_demo && ./exec_demo | head -8
+total 88
+-rw-r--r-- 1 root root 0 Oct 18 2022 File2.txt
+-rw-r--r-- 1 root root 40 Nov 27 06:44 add.c
+-rw-r--r-- 1 root root 57 Nov 27 06:44 calc.h
+-rwxr-xr-x 1 root root 16096 Nov 27 06:44 exec_demo
+-rw-r--r-- 1 root root 192 Nov 27 06:44 exec_demo.c
+-rwxr-xr-x 1 root root 16176 Nov 27 06:44 fork_demo
+-rw-r--r-- 1 root root 376 Nov 27 06:44 fork_demo.c
+root@vm:/root/fcs_lab$ gcc -Wall wait_demo.c -o wait_demo && ./wait_demo
+Child (PID 820) working...
+Parent (PID 819): child 820 exited with status 7
+root@vm:/root/fcs_lab$ ps -o pid,ppid,stat,cmd -p $$
+PID PPID STAT CMD
+788 787 S bash fcs_lab_run.sh 5

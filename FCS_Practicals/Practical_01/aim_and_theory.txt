@@ -1,0 +1,201 @@
+PRACTICAL 1
+============================================================
+a) Installation: Configuration & Customisations of Linux
+b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+c) Time stamping, Automating the execution using makefile
+============================================================
+
+1.
+
+     a) Installation: Configuration & Customisations of Linux
+     b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+     c) Time stamping, Automating the execution using makefile
+
+a) Installation: Configuration & Customisations of Linux
+
+Objective:
+
+By the end of this guide, students will be able to successfully install and configure a Linux distribution
+on a VirtualBox virtual machine by following step-by-step procedures.
+
+Specific Learning Outcomes:
+
+     1. Prepare the Environment: Download and install Oracle VM VirtualBox and a Linux ISO file
+        (e.g., Ubuntu).
+
+     2. Configure the Virtual Machine: Create a new VM instance with appropriate hardware settings
+        (allocated RAM, CPU cores, and virtual disk size).
+
+     3. Execute the OS Installation: Boot from the ISO image, complete the Linux setup wizard, and
+        configure initial user credentials.
+
+     4. Verify Functionality: Launch the Linux VM, verify basic system settings, and enable VirtualBox
+        Guest Additions for smooth screen scaling and clipboard integration.
+
+Procedure:
+
+1.      Introduction to Linux :-
+
+Linux is a Unix-like operating system kernel initially developed by Linus Torvalds in
+1991. It is the core component of many different Linux distributions, which are complete
+operating systems built around the Linux kernel. Linux is open-source, meaning its source
+code is freely available for anyone to view, modify, and distribute under the terms of its
+respective licenses, such as the GNU General Public License (GPL). Due to its open
+nature, Linux has become widely adopted in various computing environments, including
+servers, desktops, embedded systems, mobile devices, and supercomputers. It is known
+for its stability, security, performance, and support for a wide range of hardware
+architectures.
+
+Process for installation : -
+
+1.) Visit the official VirtualBox website (https://www.virtualbox.org/) and download the
+appropriate version for your operating system. Follow the installation instructions to
+install VirtualBox on your computer.
+2.) Choose a Linux distribution you want to install. Popular choices include Ubuntu,
+Fedora, Debian, CentOS, etc. Download the ISO file of the distribution from its official
+website.
+3.) Open VirtualBox and click on the "New" button. Open VirtualBox and click on the
+"New" button.
+Select the type of operating system you are installing (e.g., Linux). Choose the version
+that matches your Linux distribution (e.g., Ubuntu 20.04). Click "Next".
+4.) Choose the amount of RAM to allocate to the virtual machine. Ensure you allocate
+enough memory for smooth operation but leave enough for your host system. Click
+"Next".
+5.) Select "Create a virtual hard disk now" and click "Create".
+6.) Select the default option "VDI (VirtualBox Disk Image)" and click "Next".
+7.) Choose either "Dynamically allocated" or "Fixed size" depending on your preference.
+"Dynamically allocated" will only use space on your physical disk as needed, while
+"Fixed size" will allocate all the space immediately. Click "Next".
+8.) Choose the location where you want to store the virtual hard disk file and specify its
+size. Click "Create".
+9.) Select the virtual machine you just created and click "Settings". Under "System", you
+can adjust the boot order and enable or disable features like EFI, IO APIC, etc. Under
+"Display", you can adjust video memory and enable 3D acceleration if needed. Under
+"Storage", select the empty disk and choose the Linux ISO file you downloaded earlier as
+the optical drive. Under "Storage", select the empty disk and choose the Linux ISO file
+you downloaded earlier as the optical drive.
+10.) Start the virtual machine by clicking on the "Start" button. The Linux installation
+process should begin. Follow the on-screen instructions to install Linux. Make sure to
+select the appropriate options for language, keyboard layout, timezone, disk partitioning,
+etc. Once the installation is complete, eject the ISO image from the virtual optical drive
+and restart the virtual machine.
+
+Configuration and Customization of Linux :-
+
+b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+
+Objective: To provide students with a foundational understanding of the GNU Compiler Collection
+(GCC) toolchain, demystifying how human-readable C/C++ source code translates into architecture-
+specific machine binaries, and establishing core command-line proficiency required for system-level
+programming and debugging.
+
+Learning outcome:
+
+   ●   By the end of this module, students will be able to:
+
+   ●   Explain the role and modular structure (Frontend, Middle-end, Backend) of the GCC compiler
+       system.
+
+   ●   Identify and differentiate the four sequential stages of compilation (Preprocessing, Compilation,
+       Assembly, and Linking).
+
+   ●   Execute terminal commands using key GCC flags (-E, -S, -c, -o, -Wall) to control build outputs.
+
+   ●   Inspect intermediate build files (.i, .s, .o) to diagnose translation issues and understand code
+       transformation.
+
+   ●   Run generated binaries in a Linux/Unix environment and check process exit codes.
+
+Procedure:
+
+   Basics of GCC compiler :-
+
+   The GCC (GNU Compiler Collection) is a suite of programming language compilers developed by the
+   GNU Project. It is a free and open-source set of compilers that support various programming
+   languages, including C, C++, Fortran, Ada, and others. The primary goal of GCC is to provide a high-
+   performance, efficient, and portable compiler infrastructure for these languages.
+
+   Installation of GCC on Linux
+
+   By default, it comes with the most Linux distributions. We can verify it by executing the below
+   command:
+
+   1. gcc -version The above command will display the installed version of the GCC tool. If it is not
+   installed, follow the below steps to install it:
+
+   Step 1: Update the package list:
+
+   To update the package list, execute the following command:
+
+   1. sudo apt update
+
+   Step 2: Install the build-essential package:
+
+    It contains various packages such as gcc, g++, and make utility. Execute the below command to
+   install it:
+
+   1. sudo apt install build-essential
+
+   Step 3: Verify the installation:
+
+   To verify the installation, execute the gcc -version command as follows:
+
+   1. gcc --version
+
+   Compilation of program:-
+
+   Run first C program by gcc.
+
+   Execution of program:
+
+   Create a basic c program "Hello world!".
+
+   Create a file 'hello.c" and put below code in it:
+
+   1.#include<stdio.h>
+
+c) Automating the execution using Make file.
+
+   Make first file named main.c and write the following:
+
+   printf(“Welcome to main\n”);
+
+   printf(“sum is %d”,a);
+
+   printf(“sub is %d”,b);
+
+   printf(“mul is %d”,b);
+
+   Second file named add.c and write
+
+   Third file named sub.c and write
+
+   Fourth file named mul.c and write
+
+   Fifth file named calc.h and write
+
+   Then write make file :
+
+   test.exe: main.o add.o sub.o mul.o
+
+      gcc – o test.exe main.o add.o sub.o mul.o
+
+   main.o: main.c calc.h
+
+      gcc – c main.c
+
+   add.o: add.c calc.h
+
+      gcc -c add.c
+
+   sub.o: sub.c calc.h
+
+      gcc -c sub.c
+
+   mul.o: mul.c calc.h
+
+      gcc -c mul.c
+
+   Then write clean:
+
+                rm*. O *.exe

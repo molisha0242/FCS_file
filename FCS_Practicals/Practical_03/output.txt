@@ -1,0 +1,33 @@
+=================== Experiment 3: Directory-oriented commands - cd, pwd, mkdir, rmdir ===================
+root@vm:/root/fcs_lab$ mkdir ~/dir_lab && cd ~/dir_lab && pwd
+/root/dir_lab
+root@vm:/root/dir_lab$ mkdir -pm 755 app/build/logs/2026
+root@vm:/root/dir_lab$ ls -lR app
+app:
+total 4
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 build
+app/build:
+total 4
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 logs
+app/build/logs:
+total 4
+drwxr-xr-x 2 root root 4096 Nov 27 06:44 2026
+app/build/logs/2026:
+total 0
+root@vm:/root/dir_lab$ cd app/build && pwd
+/root/dir_lab/app/build
+root@vm:/root/dir_lab/app/build$ cd -
+/root/dir_lab
+root@vm:/root/dir_lab$ cd .. 2>/dev/null; cd ~/dir_lab; pwd
+/root/dir_lab
+root@vm:/root/dir_lab$ mkdir -p /tmp/real_dir && ln -s /tmp/real_dir ~/link_dir
+root@vm:/root/dir_lab$ cd ~/link_dir && pwd -L && pwd -P
+/root/link_dir
+/tmp/real_dir
+root@vm:/root/link_dir$ cd ~/dir_lab
+root@vm:/root/dir_lab$ mkdir -p grandparent/parent/nested
+root@vm:/root/dir_lab$ rmdir -pv grandparent/parent/nested
+rmdir: removing directory, 'grandparent/parent/nested'
+rmdir: removing directory, 'grandparent/parent'
+rmdir: removing directory, 'grandparent'
+root@vm:/root/dir_lab$ cd ~ && rm -rf ~/dir_lab ~/link_dir /tmp/real_dir

@@ -1,0 +1,56 @@
+PRACTICAL 5
+============================================================
+Process creation and management using system calls: fork(), exec(), wait(); parent-child relationships and process lifecycle in Linux
+============================================================
+
+   5. Write programs to create and manage processes using system calls such as fork(), exec(), and
+      wait(). Study parent–child relationships and process lifecycle behaviour in Linux.
+
+Objective:
+
+To provide students with hands-on experience in POSIX process management within a Linux
+environment using core system calls—fork(), exec(), and wait(). This module covers process creation,
+memory space duplication, executable image replacement, parent-child synchronization, and lifecycle
+states.
+
+Learning Outcomes
+
+By the end of this lab, students will be able to:
+
+   ●   Create child processes using fork() and handle PID return values to branch execution paths
+       between parent and child.
+
+   ●   Replace a process memory image with a new executable using the exec() family of system calls.
+
+   ●   Synchronize parent and child processes using wait() / waitpid() to prevent resource leaks and
+       extract child exit status codes.
+
+   ●   Analyze Linux process lifecycle states, process IDs (PID, PPID), and parent-child hierarchy using
+       system monitoring tools (ps, pstree).
+
+Procedure:
+
+    Basic Process Creation with fork():System Call: fork().
+
+   Write a program to spawn a child process and inspect parent/child Process IDs (PID) and Parent
+   Process IDs (PPID).
+
+   Create fork_demo.c:
+
+   Compile and run:
+
+   Replacing Process Image with exec():System Call: exec().
+
+   Use execlp() in the child process to overwrite its memory address space with a new program binary
+   (e.g., /bin/ls).
+
+   Compile and run:
+
+   Parent-Child Synchronization with wait():System Call: wait().
+
+   Synchronize execution so the parent blocks until the child finishes, then read the child's termination
+   status.
+
+   Create wait_demo.c:
+
+   Compile and run:

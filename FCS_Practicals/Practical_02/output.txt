@@ -1,0 +1,36 @@
+=================== Experiment 2: Basic commands - navigation, file manipulation, viewing ===================
+root@vm:/root/fcs_lab$ pwd
+/root/fcs_lab
+root@vm:/root/fcs_lab$ mkdir -p ~/linux_lab/docs
+root@vm:/root/fcs_lab$ cd ~/linux_lab
+root@vm:/root/linux_lab$ echo "Line 1: Linux system administration" > sample.txt
+root@vm:/root/linux_lab$ echo "Line 2: Command line interface basics" >> sample.txt
+root@vm:/root/linux_lab$ ls -la
+total 16
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 .
+drwx------ 7 root root 4096 Nov 27 06:44 ..
+drwxr-xr-x 2 root root 4096 Nov 27 06:44 docs
+-rw-r--r-- 1 root root 74 Nov 27 06:44 sample.txt
+root@vm:/root/linux_lab$ cp -v sample.txt docs/sample_backup.txt
+'sample.txt' -> 'docs/sample_backup.txt'
+root@vm:/root/linux_lab$ mv -v sample.txt primary.txt
+renamed 'sample.txt' -> 'primary.txt'
+root@vm:/root/linux_lab$ cat -n primary.txt
+1 Line 1: Linux system administration
+2 Line 2: Command line interface basics
+root@vm:/root/linux_lab$ head -n 3 /etc/passwd # (less /etc/passwd opens a pager)
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+root@vm:/root/linux_lab$ whereis ls
+ls: /usr/bin/ls
+root@vm:/root/linux_lab$ whatis cat
+cat: nothing appropriate.
+root@vm:/root/linux_lab$ whatis less
+less: nothing appropriate.
+root@vm:/root/linux_lab$ cd ~
+root@vm:/root$ rm -rv ~/linux_lab
+removed '/root/linux_lab/docs/sample_backup.txt'
+removed directory '/root/linux_lab/docs'
+removed '/root/linux_lab/primary.txt'
+removed directory '/root/linux_lab'

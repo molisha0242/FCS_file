@@ -1,0 +1,134 @@
+PRACTICAL 8
+============================================================
+Basic Linux command-line operations: file management, directory navigation, file viewing and command help
+============================================================
+
+   8. To learn and execute basic Linux command-line operations for file management,
+      directory navigation, file viewing, and obtaining command help through the
+      terminal.
+Objective
+
+To introduce students to the Linux Command-Line Interface (CLI), establishing foundational skills for
+navigating the filesystem hierarchy, performing file and directory management, inspecting textual data,
+and utilizing built-in documentation to independently discover command parameters.
+
+Learning Outcomes
+
+By the end of this lab, students will be able to:
+
+   ●   Navigate the Linux directory tree using absolute and relative pathnames with
+       pwd, cd, and ls.
+
+   ●   Perform standard file and directory management tasks, including creation (touch,
+       mkdir), copying (cp), moving/renaming (mv), and removal (rm, rmdir).
+
+   ●   Inspect and analyze text file contents using whole-file output (cat), paginated
+       viewing (less), and head/tail viewing (head, tail).
+
+   ●   Retrieve command documentation and syntax assistance directly from the
+       terminal using man, whatis, info, and --help flags.
+
+Procedure:
+
+1.1. Environment Navigation & Inspection:Directory Traversal.
+
+Verify your current location in the filesystem hierarchy and explore directory contents
+using various flags.
+
+2.2. Directory & File Creation:Creation & Structure.
+
+Construct a structured directory hierarchy and create sample text files.
+
+3.3. File Copying, Moving, and Renaming:File Manipulation.
+
+Manipulate files across directories and perform renaming operations.
+
+4.4. Viewing File Contents:File Content Inspection.
+
+Inspect text file contents using different utilities tailored for short and long files.
+
+less /etc/services
+
+5.5. Obtaining Command Assistance & Documentation:Help Systems.
+
+Learn how to independently research command parameters and system utility usage.
+
+man mkdir
+
+6.6. Directory & File Removal:Safe Cleanup.
+
+Safely delete test files and empty directories using interactive confirmation flags.
+
+Command Quick-Reference Summary
+
+                                                      Frequently        Used
+ Category          Command   Primary Function
+                                                      Options
+
+                             Print        working
+ Navigation        pwd                                (None standard)
+                             directory
+
+                                                      -l (long format), -a
+                             List     directory       (show hidden), -h
+                             contents                 (human-readable
+                                                      sizes)
+
+                                                      ~ (home), .. (parent
+                   cd        Change directory         folder), - (previous
+                                                      directory)
+
+                                                      -p (create parent
+ Management        mkdir     Make directory           paths as needed), -v
+                                                      (verbose)
+
+                             Create empty file /      (None standard for
+                   touch
+                             update timestamp         simple creation)
+
+                                                      -r (recursive for
+                             Copy
+                   cp                                 folders),          -i
+                             files/directories
+                                                      (interactive mode)
+
+                             Move or rename           -i (interactive mode),
+                   mv
+                             files/directories        -v (verbose)
+
+                   rm        Remove files        or   -r (recursive), -f
+                             directories              (force), -i (interactive
+
+                                                         Frequently       Used
+ Category          Command       Primary Function
+                                                         Options
+
+                                                         prompt)
+
+ Viewing           cat           Display entire file     -n (number all lines)
+
+                                                         -N    (show       line
+                                 Interactive
+                   less                                  numbers); press / to
+                                 paginated viewer
+                                                         search, q to quit
+
+                                 View top or bottom      -n <count> (number
+                   head / tail
+                                 lines                   of lines to output)
+
+                                                         Section      numbers
+                                 Comprehensive
+ Help System       man                                   (e.g., man 1 ls, man 2
+                                 manual page
+                                                         read)
+
+                                 One-line summary
+                   whatis                                (None standard)
+                                 lookup
+
+                                                         Added after almost
+                                 Inline flag for quick
+                   --help                                any command (e.g.,
+                                 options
+                                                         rm --help)

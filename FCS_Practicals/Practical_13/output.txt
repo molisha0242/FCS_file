@@ -1,0 +1,53 @@
+=================== Experiment 13: System performance monitoring ===================
+root@vm:/root/fcs_lab$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.9Gi       261Mi       3.6Gi        12Mi       287Mi       3.6Gi
+Swap:             0B          0B          0B
+
+root@vm:/root/fcs_lab$ top -bn1 | head -15
+top - 06:44:12 up 2 min,  0 user,  load average: 0.15, 0.03, 0.01
+Tasks:  55 total,   1 running,  54 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3991.9 total,   3657.4 free,    263.2 used,    287.7 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   3728.6 avail Mem
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+    1 root      20   0   35072   5640   5104 S   0.0   0.1   0:00.31 process_a+
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+    4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+
+root@vm:/root/fcs_lab$ vmstat 1 5
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 3745148  12928 281760    0    0  1271   466  249    3  3  1 95  1  0  0
+ 1  0      0 3745148  12928 281760    0    0     0   160   30   30  0  0 100  0  0  0
+ 0  0      0 3745148  12928 281760    0    0     0   132   45   48  0  0 100  0  0  0
+ 0  0      0 3745148  12928 281760    0    0     0     0   17   20  0  0 100  0  0  0
+ 0  0      0 3745148  12928 281760    0    0     0     0    8   10  0  0 100  0  0  0
+
+root@vm:/root/fcs_lab$ iostat 2>/dev/null | head -12 || echo "iostat not installed"
+Linux 6.18.44-fc-v880 (vm)      11/27/26        _x86_64_        (1 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           3.03    0.00    1.32    0.58    0.12   94.96
+
+Device             tps    kB_read/s    kB_wrtn/s    kB_dscd/s    kB_read    kB_wrtn    kB_dscd
+vda              46.83      1174.16       456.60       619.95     180821      70316      95472
+vdb               1.18        64.31         0.00         0.00       9903          0          0
+vdc               0.06         0.08         0.00         0.00         13          0          0
+vdd               0.06         0.08         0.00         0.00         13          0          0
+
+root@vm:/root/fcs_lab$ ps aux --sort=-%cpu | head -6
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.2  0.1  35072  5640 ?        SLl  06:41   0:00 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --tcp-readiness-only
+root          29  0.0  0.0      0     0 ?        I    06:41   0:00 [kworker/u4:1-writeback]
+root          69  0.0  0.7 2029944 30024 ?       Sl   06:41   0:00 /opt/rclone/rclone-filestore multimount --config /dev/shm/rclone-boot/config.json
+root          11  0.0  0.0      0     0 ?        I    06:41   0:00 [kworker/0:1-events]
+root          12  0.0  0.0      0     0 ?        I    06:41   0:00 [kworker/u4:0-events_unbound]
+
+>>> Now run 'htop' yourself, take a screenshot, and press q to quit.

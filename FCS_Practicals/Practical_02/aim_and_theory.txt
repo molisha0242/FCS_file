@@ -1,0 +1,205 @@
+PRACTICAL 2
+============================================================
+Basic Commands of Linux OS: Navigation (ls, cd), File manipulation (cp, mv, rm), and Viewing (cat, less), whereis, whatis and their options
+============================================================
+
+   2. Basic Commands of Linux OS: Navigation (ls, cd), File manipulation (cp, mv, rm), and Viewing
+      (cat, less), where is, what is and their options
+
+Objective
+
+To build fundamental command-line interface (CLI) fluency in a Linux environment, enabling students
+to navigate the filesystem hierarchy, perform file management operations safely, inspect textual data,
+and retrieve command locations and manual documentation.
+
+Learning Outcomes
+
+By the end of this module/lab, students will be able to:
+
+   ●   Navigate the Linux directory tree using absolute and relative paths with cd and ls.
+
+   ●   Execute file management tasks (copying, moving, renaming, and removing) using cp, mv, and
+       rm.
+
+   ●   Inspect text files efficiently using whole-file output (cat) and paginated viewing (less).
+
+   ●   Locate system binaries, source code, and documentation using whereis and whatis.
+
+   ●   Utilize standard command options (-l, -a, -r, -i, -f) to control command execution and prevent
+       accidental data loss.
+
+Hands-On Lab Procedure
+
+1.1. Directory Creation & Navigation Setup:Environment Readiness.
+
+Open a bash terminal and construct a temporary workspace inside your home directory.
+
+2.2. File Creation & Manipulation:
+
+Content Generation.
+
+Generate sample text files, copy them across directories, and test safe file operations.
+
+3.3. Viewing File Contents: File Inspection.
+
+Examine file contents using both immediate print and paginated view modes.
+
+less /etc/passwd
+
+4.4. Binary & Documentation Inquiry: System Querying.
+
+Use system utility commands to discover executable paths and short command summaries.
+
+5.5. Safe Directory Cleanup:Environment Cleanup.
+
+Prompt for interactive confirmation before removing created test files.
+
+Detailed Command & Options Reference
+
+1. Navigation Commands
+
+ls (List Directory Contents)
+
+Lists files and directories in the target path.
+
+ls [OPTIONS] [DIRECTORY]
+
+    ●   -l: Uses long listing format (displays permissions, owner, group, file size, and modification date).
+
+    ●   -a: Shows all files, including hidden files (starting with .).
+
+    ●   -h: Prints sizes in human-readable format (e.g., 1K, 234M, 2G) when used with -l.
+
+    ●   -R: Lists subdirectories recursively.
+
+    ●   -t: Sorts entries by modification time (newest first).
+
+Example: ls -lah /var/log
+
+cd (Change Directory)
+
+Changes the current working directory in the shell environment.
+
+cd [DIRECTORY_PATH]
+
+   ●   cd ~ or cd: Changes to the user's home directory.
+
+   ●   cd ..: Moves up one level to the parent directory.
+
+   ●   cd -: Switches back to the previous working directory.
+
+   ●   cd /: Moves to the root directory of the filesystem.
+
+2. File Manipulation Commands
+
+cp (Copy Files and Directories)
+
+Copies files or directories from a source location to a destination.
+
+cp [OPTIONS] SOURCE DESTINATION
+
+   ●   -r / -R: Copies directories recursively (required when copying folders).
+
+   ●   -i: Interactive mode; prompts before overwriting existing destination files.
+
+   ●   -v: Verbose mode; explains what is being done.
+
+   ●   -u: Updates; copies only when the source file is newer than the destination file.
+
+Example: cp -ri my_folder/ /backup/my_folder/
+
+mv (Move / Rename Files)
+
+Moves files or directories to a new location, or renames them if the path remains unchanged.
+
+mv [OPTIONS] SOURCE DESTINATION
+
+   ●   -i: Prompts before overwriting an existing destination file.
+
+   ●   -f: Force mode; overwrites target files without prompting.
+
+   ●   -v: Verbose mode; prints source and destination details.
+
+   ●   -n: Do not overwrite any existing file.
+
+Example: mv -v old_name.txt new_name.txt
+
+rm (Remove Files / Directories)
+
+Deletes specified files or directories from the filesystem.
+
+rm [OPTIONS] FILE...
+
+   ●   -r / -R: Removes directories and their contents recursively.
+
+   ●   -f: Force mode; ignores non-existent files and overrides warnings without prompting.
+
+   ●   -i: Prompts for confirmation before every removal.
+
+   ●   -d: Removes empty directories.
+
+Warning: Commands like rm -rf delete data permanently without passing through a trash folder.
+
+3. Viewing Commands
+
+cat (Concatenate and Display)
+
+Reads one or more files and prints their full content sequentially to standard output. Best suited for
+short files.
+
+cat [OPTIONS] FILE...
+
+   ●   -n: Numbers all output lines.
+
+   ●   -b: Numbers non-empty output lines only.
+
+   ●   -E: Displays a $ sign at the end of each line.
+
+   ●   -s: Suppresses repeated empty output lines into a single blank line.
+
+Example: cat -n config.conf
+
+less (Paginated Viewer)
+
+Opens a text file in an interactive interface allowing backward and forward navigation without loading
+the whole file into memory.
+
+less [OPTIONS] FILE
+
+   ●     -N: Shows line numbers within the viewing interface.
+
+   ●     /pattern: Searches forward for the specified pattern (press n for next match, N for previous).
+
+   ●     G: Jumps to the end of the file.
+
+   ●     g: Jumps to the beginning of the file.
+
+   ●     q: Exits the less viewer interface.
+
+4. Information & Help Commands
+
+whereis
+
+Locates the binary executable, source code files, and manual page files for a specified command.
+
+whereis [OPTIONS] COMMAND_NAME
+
+   ●     -b: Searches only for binary executables.
+
+   ●     -m: Searches only for manual page documentation.
+
+   ●     -s: Searches only for source code entries.
+
+Example: whereis -b gcc
+
+whatis
+
+Searches the index database of man pages to display a concise, single-line description of a command.
+
+whatis [OPTIONS] COMMAND_NAME
+
+   ●     -w: Enables wildcard matching in searches.
+
+   ●     -r: Uses regular expression search matching.
+
+Example: whatis cp mv rm

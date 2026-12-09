@@ -1,0 +1,51 @@
+=================== Experiment 8: Basic Linux command-line operations ===================
+root@vm:/root/fcs_lab$ mkdir -p ~/cli_lab/notes ~/cli_lab/data
+root@vm:/root/fcs_lab$ cd ~/cli_lab
+root@vm:/root/cli_lab$ touch notes/day1.txt notes/day2.txt data/dataset1.csv
+root@vm:/root/cli_lab$ ls -R
+data
+notes
+./data:
+dataset1.csv
+./notes:
+day1.txt
+day2.txt
+root@vm:/root/cli_lab$ echo "Linux CLI Fundamentals - Day 1 Notes" > notes/day1.txt
+root@vm:/root/cli_lab$ echo "Linux CLI Fundamentals - Day 2 Notes" > notes/day2.txt
+root@vm:/root/cli_lab$ cp notes/day1.txt notes/day1_backup.txt
+root@vm:/root/cli_lab$ mv notes/day1_backup.txt data/
+root@vm:/root/cli_lab$ mv notes/day2.txt notes/day2_archived.txt
+root@vm:/root/cli_lab$ ls -l notes data
+data:
+total 4
+-rw-r--r-- 1 root root 0 Nov 27 06:44 dataset1.csv
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day1_backup.txt
+notes:
+total 8
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day1.txt
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day2_archived.txt
+root@vm:/root/cli_lab$ cat -n notes/day1.txt notes/day2_archived.txt
+1 Linux CLI Fundamentals - Day 1 Notes
+2 Linux CLI Fundamentals - Day 2 Notes
+root@vm:/root/cli_lab$ head -n 3 /etc/passwd; tail -n 3 /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+messagebus:x:100:101::/nonexistent:/usr/sbin/nologin
+polkitd:x:997:997:User for polkitd:/:/usr/sbin/nologin
+claude:x:999:1001::/home/claude:/bin/bash
+root@vm:/root/cli_lab$ whatis cp
+cp: nothing appropriate.
+root@vm:/root/cli_lab$ cp --help | head -4
+Usage: cp [OPTION]... [-T] SOURCE DEST
+or: cp [OPTION]... SOURCE... DIRECTORY
+or: cp [OPTION]... -t DIRECTORY SOURCE...
+Copy SOURCE to DEST, or multiple SOURCE(s) to DIRECTORY.
+root@vm:/root/cli_lab$ cd ~ && rm -rv ~/cli_lab
+removed '/root/cli_lab/notes/day2_archived.txt'
+removed '/root/cli_lab/notes/day1.txt'
+removed directory '/root/cli_lab/notes'
+removed '/root/cli_lab/data/dataset1.csv'
+removed '/root/cli_lab/data/day1_backup.txt'
+removed directory '/root/cli_lab/data'
+removed directory '/root/cli_lab'
